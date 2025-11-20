@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全球创新门户 - Global Innovation Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --linkedin-blue: #0A66C2;
+            --linkedin-dark-blue: #004182;
+            --linkedin-light-blue: #70B5F9;
+            --linkedin-gray: #eef3f8;
+            --text-dark: #000000E6;
+            --text-light: #666666;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f3f2ef;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.13);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 12px 24px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            color: var(--linkedin-blue);
+            font-size: 20px;
+            margin-left: 8px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 12px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--linkedin-blue);
+        }
+        
+        .nav-links a.active {
+            color: var(--linkedin-blue);
+            border-bottom: 2px solid var(--linkedin-blue);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--linkedin-blue);
+            color: var(--linkedin-blue);
+            background: transparent;
+            margin-right: 8px;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(112, 181, 249, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: var(--linkedin-blue);
+            color: var(--white);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--linkedin-dark-blue);
+        }
+        
+        /* 语言切换按钮 */
+        .language-switcher {
+            margin-right: 12px;
+            position: relative;
+        }
+        
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--linkedin-blue);
+            color: var(--linkedin-blue);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        
+        .lang-btn:hover {
+            background-color: rgba(112, 181, 249, 0.1);
+        }
+        
+        .lang-btn i {
+            margin-right: 6px;
+            font-size: 14px;
+        }
+        
+        /* 移动端菜单按钮 */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--linkedin-blue);
+            cursor: pointer;
+        }
+        
+        /* 主要内容区域 */
+        .container {
+            max-width: 1128px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        
+        .hero {
+            display: flex;
+            align-items: center;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .hero-content {
+            padding: 32px;
+            flex: 1;
+            z-index: 2;
+        }
+        
+        .hero-image {
+            flex: 1;
+            background: linear-gradient(135deg, var(--linkedin-blue), var(--linkedin-dark-blue));
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></svg>');
+            background-size: 100px 100px;
+        }
+        
+        .hero h2 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .card-icon {
+            color: var(--linkedin-blue);
+            font-size: 20px;
+        }
+        
+        /* 网格布局 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--linkedin-blue);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--linkedin-blue);
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--linkedin-blue);
+            font-size: 16px;
+        }
+        
+        /* 列表样式 */
+        .list-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .list-icon {
+            color: var(--linkedin-blue);
+            margin-right: 10px;
+            min-width: 18px;
+        }
+        
+        /* 特色卡片样式 */
+        .feature-card {
+            background: linear-gradient(135deg, var(--linkedin-blue), var(--linkedin-light-blue));
+            color: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card .card-icon {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        /* 统计数字样式 */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 24px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            padding: 12px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--linkedin-blue);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--white);
+            padding: 24px 0;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-content {
+            max-width: 1128px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin-right: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--linkedin-blue);
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        /* 进度指示器 */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--linkedin-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* 悬停效果 */
+        .hover-lift {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 语言切换动画 */
+        .lang-transition {
+            transition: opacity 0.3s ease;
+        }
+        
+        .fade-out {
+            opacity: 0;
+        }
+        
+        .fade-in {
+            opacity: 1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .hero h2 {
+                font-size: 22px;
+            }
+            
+            .hero p {
+                font-size: 15px;
+            }
+            
+            .card-title {
+                font-size: 17px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 16px;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                padding: 16px 0;
+                z-index: 99;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                flex-direction: column;
+            }
+            
+            .hero-content {
+                padding: 24px 20px;
+            }
+            
+            .hero-image {
+                min-height: 200px;
+                width: 100%;
+                font-size: 18px;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline-item::before {
+                left: -28px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .stat-item {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .footer-links {
+                margin-top: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 18px;
+            }
+            
+            .hero h2 {
+                font-size: 20px;
+            }
+            
+            .hero p {
+                font-size: 14px;
+            }
+            
+            .hero-content {
+                padding: 20px 16px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            .card-title {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            
+            .lang-btn {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+            
+            .feature-card {
+                padding: 16px;
+            }
+            
+            .feature-card h3 {
+                font-size: 16px;
+            }
+            
+            .stat-number {
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .logo h1 {
+                font-size: 16px;
+            }
+            
+            .hero h2 {
+                font-size: 18px;
+            }
+            
+            .hero-image {
+                font-size: 16px;
+            }
+            
+            .card-title {
+                font-size: 15px;
+            }
+            
+            .btn {
+                padding: 7px 14px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 进度指示器 -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-globe-americas" style="font-size: 28px; color: var(--linkedin-blue);"></i>
+                <h1 id="siteTitle">全球创新门户</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active" data-en="Home" data-zh="首页">首页</a></li>
+                <li><a href="#framework" data-en="Core Framework" data-zh="核心框架">核心框架</a></li>
+                <li><a href="#timeline" data-en="Timeline" data-zh="时间安排">时间安排</a></li>
+                <li><a href="#support" data-en="Support Policies" data-zh="支持政策">支持政策</a></li>
+                <li><a href="#eligibility" data-en="Eligibility" data-zh="参与条件">参与条件</a></li>
+                <li><a href="#application" data-en="Application" data-zh="申请流程">申请流程</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <div class="language-switcher">
+                    <button class="lang-btn" id="langToggle">
+                        <i class="fas fa-language"></i>
+                        <span id="langText">English</span>
+                    </button>
+                </div>
+                <a href="#application" class="btn btn-primary" data-en="Apply Now" data-zh="立即申请">立即申请</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <!-- 横幅区域 -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h2 id="heroTitle" data-en="Global Innovation Gateway: Accelerating Overseas Projects into China's Market" data-zh="全球创新门户：助力海外项目进军中国市场">全球创新门户：助力海外项目进军中国市场</h2>
+                <p id="heroDescription" data-en="Designed for professors from overseas high-level universities and their project teams, offering full-cycle support from local adaptation to in-depth incubation to help high-quality overseas projects enter and settle in Shanghai High-Tech Zone." data-zh="面向海外高水平大学教授及其项目团队，提供从本土适配到深度孵化的全周期支持，助力优质海外项目进入并落地上海高新区。">面向海外高水平大学教授及其项目团队，提供从本土适配到深度孵化的全周期支持，助力优质海外项目进入并落地上海高新区。</p>
+                <div style="margin-top: 24px;">
+                    <a href="#application" class="btn btn-primary" data-en="Apply Now" data-zh="立即申请">立即申请</a>
+                    <a href="#framework" class="btn btn-outline" data-en="Learn More" data-zh="了解更多">了解更多</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div id="heroImageText" data-en="Global Innovation · China Opportunity" data-zh="全球创新 · 中国机遇">全球创新 · 中国机遇</div>
+            </div>
+        </section>
+
+        <!-- 统计数据 -->
+        <section class="card">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number" id="statNumber1" data-en="5" data-zh="5">5</span>
+                    <span class="stat-label" data-en="Key Areas" data-zh="重点领域">重点领域</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statNumber2" data-en="2 Weeks" data-zh="2周">2周</span>
+                    <span class="stat-label" data-en="Polishing Period" data-zh="前期打磨">前期打磨</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statNumber3" data-en="6 Months" data-zh="6个月">6个月</span>
+                    <span class="stat-label" data-en="Incubation Support" data-zh="孵化支持">孵化支持</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statNumber4" data-en="¥20,000" data-zh="¥20,000">¥20,000</span>
+                    <span class="stat-label" data-en="Monthly Subsidy" data-zh="月补贴上限">月补贴上限</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心框架 -->
+        <section class="card" id="framework">
+            <div class="card-header">
+                <h3 class="card-title" data-en="Core Framework" data-zh="活动核心框架">活动核心框架</h3>
+                <i class="fas fa-sitemap card-icon"></i>
+            </div>
+            <p data-en="Global Innovation Gateway focuses on five key fields, providing full-cycle support for professors from overseas high-level universities and their project teams:" data-zh="全球创新门户聚焦五大重点领域，为海外高水平大学教授及其项目团队提供全周期支持：">全球创新门户聚焦五大重点领域，为海外高水平大学教授及其项目团队提供全周期支持：</p>
+            <div class="grid-3" style="margin-top: 16px;">
+                <div class="feature-card hover-lift">
+                    <i class="fas fa-brain card-icon"></i>
+                    <h3 data-en="Artificial Intelligence" data-zh="人工智能">人工智能</h3>
+                    <p data-en="Deep integration of cutting-edge AI technologies and application scenarios" data-zh="前沿AI技术与应用场景的深度融合">前沿AI技术与应用场景的深度融合</p>
+                </div>
+                <div class="feature-card hover-lift">
+                    <i class="fas fa-laptop-code card-icon"></i>
+                    <h3 data-en="Computer Science and Technology" data-zh="计算机科学与技术">计算机科学与技术</h3>
+                    <p data-en="Innovation in software, hardware and system development" data-zh="软件、硬件及系统开发的创新">软件、硬件及系统开发的创新</p>
+                </div>
+                <div class="feature-card hover-lift">
+                    <i class="fas fa-dna card-icon"></i>
+                    <h3 data-en="Biology and Medicine" data-zh="生物学与医学">生物学与医学</h3>
+                    <p data-en="Breakthroughs in life sciences and healthcare" data-zh="生命科学和医疗健康领域的突破">生命科学和医疗健康领域的突破</p>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 16px;">
+                <div class="feature-card hover-lift">
+                    <i class="fas fa-cogs card-icon"></i>
+                    <h3 data-en="Engineering" data-zh="工程学">工程学</h3>
+                    <p data-en="Advanced manufacturing and engineering technology solutions" data-zh="先进制造与工程技术解决方案">先进制造与工程技术解决方案</p>
+                </div>
+                <div class="feature-card hover-lift">
+                    <i class="fas fa-project-diagram card-icon"></i>
+                    <h3 data-en="Interdisciplinary Integration" data-zh="跨学科融合">跨学科融合</h3>
+                    <p data-en="Frontier exploration of cross-field innovation" data-zh="多领域交叉创新的前沿探索">多领域交叉创新的前沿探索</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关键时间安排 -->
+        <section class="card" id="timeline">
+            <div class="card-header">
+                <h3 class="card-title" data-en="Key Timeline" data-zh="关键时间安排">关键时间安排</h3>
+                <i class="far fa-clock card-icon"></i>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title" data-en="Preliminary Polishing Period (2 weeks)" data-zh="前期打磨期（2周）">前期打磨期（2周）</div>
+                    <p data-en="After the project team enters China, they will conduct a 2-week local polishing and adjustment in Shanghai High-Tech Zone. During this period, they can connect with local enterprises and research institutions, optimize project plans according to the needs of the Chinese market, and adapt to local policies and industrial environments." data-zh="项目团队入境后，将在上海高新区开展为期2周的本土打磨与调整。期间可对接本地企业和科研机构，根据中国市场需求优化项目方案，适配本土政策与产业环境。">项目团队入境后，将在上海高新区开展为期2周的本土打磨与调整。期间可对接本地企业和科研机构，根据中国市场需求优化项目方案，适配本土政策与产业环境。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title" data-en="Evaluation and Acceptance" data-zh="评审与验收">评审与验收</div>
+                    <p data-en="At the end of the polishing period, the project must pass expert evaluation and official acceptance, with a focus on assessing project feasibility, local adaptation, and cooperation potential." data-zh="打磨期结束后，项目须通过专家评审与官方验收，重点评估项目可行性、本土化适配度及合作潜力。">打磨期结束后，项目须通过专家评审与官方验收，重点评估项目可行性、本土化适配度及合作潜力。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title" data-en="Incubation Support Period (up to 6 months)" data-zh="孵化支持期（最长6个月）">孵化支持期（最长6个月）</div>
+                    <p data-en="Projects that pass the acceptance can receive up to 6 months of incubation support, including office space and resource matching, while enjoying relevant government subsidy policies." data-zh="通过验收的项目可获得最长6个月的孵化支持，包括办公场地、资源对接等，同时享受相关政府补贴政策。">通过验收的项目可获得最长6个月的孵化支持，包括办公场地、资源对接等，同时享受相关政府补贴政策。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 政府支持政策 -->
+        <section class="card" id="support">
+            <div class="card-header">
+                <h3 class="card-title" data-en="Government Support Policies" data-zh="政府支持政策">政府支持政策</h3>
+                <i class="fas fa-hand-holding-usd card-icon"></i>
+            </div>
+            <div class="grid-3">
+                <div class="card hover-lift">
+                    <h4 style="margin-bottom: 8px; color: var(--linkedin-blue);" data-en="Subsidy Standards" data-zh="补贴标准">补贴标准</h4>
+                    <p style="font-size: 14px;" data-en="After the project is approved, experts can apply for a maximum subsidy of 20,000 yuan/month (10,000 yuan/month for a single person, 5,000 yuan/month for each family member, with a cumulative maximum of 20,000 yuan/month), covering living expenses, insurance, etc." data-zh="项目获批后，专家可申请最高2万元/月的补贴（单人1万元/月，携带家庭成员的每人增加0.5万元/月，累计最高不超过2万元/月），涵盖生活、保险等费用。">项目获批后，专家可申请最高2万元/月的补贴（单人1万元/月，携带家庭成员的每人增加0.5万元/月，累计最高不超过2万元/月），涵盖生活、保险等费用。</p>
+                </div>
+                <div class="card hover-lift">
+                    <h4 style="margin-bottom: 8px; color: var(--linkedin-blue);" data-en="Accommodation Guarantee" data-zh="住宿保障">住宿保障</h4>
+                    <p style="font-size: 14px;" data-en="Expert apartments are provided for the first 15 days (calculated based on the entry and exit time recorded by Chinese customs)." data-zh="提供前15天的专家公寓住宿（以中国海关记录的出入境时间为准）。">提供前15天的专家公寓住宿（以中国海关记录的出入境时间为准）。</p>
+                </div>
+                <div class="card hover-lift">
+                    <h4 style="margin-bottom: 8px; color: var(--linkedin-blue);" data-en="Subsidy Validity" data-zh="补贴时效">补贴时效</h4>
+                    <p style="font-size: 14px;" data-en="Experts must stay in China for at least 15 days. They can enjoy a total of 6 months of subsidies within 1 year after entry, and the approval becomes invalid if not used within 1 year after application." data-zh="专家在华停留时间至少需15天，入境后1年内可累计享受6个月补贴；申请获批后1年内未使用的，该审批失效。">专家在华停留时间至少需15天，入境后1年内可累计享受6个月补贴；申请获批后1年内未使用的，该审批失效。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 申请条件与流程 -->
+        <div class="grid-2">
+            <!-- 参与条件 -->
+            <section class="card" id="eligibility">
+                <div class="card-header">
+                    <h3 class="card-title" data-en="Eligibility Criteria" data-zh="参与条件">参与条件</h3>
+                    <i class="fas fa-user-check card-icon"></i>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-check-circle"></i></div>
+                    <div data-en="Experts are recommended to be under 55 years old" data-zh="专家年龄建议在55周岁以下">专家年龄建议在55周岁以下</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-check-circle"></i></div>
+                    <div data-en="Have English or Chinese communication skills" data-zh="具备英语或中文沟通能力">具备英语或中文沟通能力</div>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-check-circle"></i></div>
+                    <div data-en="Research fields must be within artificial intelligence, computer science and technology, biology, medicine, or engineering" data-zh="研究领域须属于人工智能、计算机科学与技术、生物学、医学或工程学范畴">研究领域须属于人工智能、计算机科学与技术、生物学、医学或工程学范畴</div>
+                </div>
+            </section>
+
+            <!-- 审批流程 -->
+            <section class="card" id="application">
+                <div class="card-header">
+                    <h3 class="card-title" data-en="Approval Process" data-zh="审批流程">审批流程</h3>
+                    <i class="fas fa-tasks card-icon"></i>
+                </div>
+                <p data-en="After submitting the application materials, the approval cycle is approximately 40 days (the period may be extended in case of holidays or the need to supplement review materials). Once approved, the project can enter the polishing period and start the cooperation journey between overseas projects and Shanghai High-Tech Zone." data-zh="提交申请材料后，审批周期约为40天（遇节假日或需补充审核材料时，周期可能延长）。审批通过后，项目即可进入打磨期，开启海外项目与上海高新区的合作之旅。">提交申请材料后，审批周期约为40天（遇节假日或需补充审核材料时，周期可能延长）。审批通过后，项目即可进入打磨期，开启海外项目与上海高新区的合作之旅。</p>
+                <div style="margin-top: 16px;">
+                    <a href="#" class="btn btn-primary" data-en="Apply Now" data-zh="立即申请">立即申请</a>
+                    <a href="#" class="btn btn-outline" data-en="Download Materials" data-zh="下载材料清单">下载材料清单</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="copyright" data-en="&copy; 2023 Global Innovation Gateway All Rights Reserved" data-zh="&copy; 2023 全球创新门户 版权所有">&copy; 2023 全球创新门户 版权所有</div>
+            <ul class="footer-links">
+                <li><a href="#" data-en="About Us" data-zh="关于我们">关于我们</a></li>
+                <li><a href="#" data-en="Privacy Policy" data-zh="隐私政策">隐私政策</a></li>
+                <li><a href="#" data-en="Terms of Use" data-zh="使用条款">使用条款</a></li>
+                <li><a href="#" data-en="Contact Us" data-zh="联系我们">联系我们</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // 点击导航链接后关闭移动菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+        
+        // 语言切换功能
+        let currentLanguage = 'zh';
+        
+        document.getElementById('langToggle').addEventListener('click', function() {
+            toggleLanguage();
+        });
+        
+        function toggleLanguage() {
+            // 添加淡出效果
+            document.body.classList.add('fade-out');
+            
+            setTimeout(() => {
+                if (currentLanguage === 'zh') {
+                    switchToEnglish();
+                    currentLanguage = 'en';
+                } else {
+                    switchToChinese();
+                    currentLanguage = 'zh';
+                }
+                
+                // 添加淡入效果
+                document.body.classList.remove('fade-out');
+                document.body.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    document.body.classList.remove('fade-in');
+                }, 300);
+            }, 150);
+        }
+        
+        function switchToEnglish() {
+            // 更新语言切换按钮文本
+            document.getElementById('langText').textContent = '中文';
+            
+            // 更新网站标题
+            document.getElementById('siteTitle').textContent = 'Global Innovation Gateway';
+            
+            // 更新所有带有data-en和data-zh属性的元素
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (element.hasAttribute('data-en')) {
+                    const englishText = element.getAttribute('data-en');
+                    element.textContent = englishText;
+                }
+            });
+            
+            // 更新统计数字
+            document.getElementById('statNumber2').textContent = '2 Weeks';
+            document.getElementById('statNumber3').textContent = '6 Months';
+        }
+        
+        function switchToChinese() {
+            // 更新语言切换按钮文本
+            document.getElementById('langText').textContent = 'English';
+            
+            // 更新网站标题
+            document.getElementById('siteTitle').textContent = '全球创新门户';
+            
+            // 更新所有带有data-zh属性的元素
+            document.querySelectorAll('[data-zh]').forEach(element => {
+                if (element.hasAttribute('data-zh')) {
+                    const chineseText = element.getAttribute('data-zh');
+                    element.textContent = chineseText;
+                }
+            });
+            
+            // 更新统计数字
+            document.getElementById('statNumber2').textContent = '2周';
+            document.getElementById('statNumber3').textContent = '6个月';
+        }
+        
+        // 滚动进度条
+        window.onscroll = function() {
+            updateProgressBar();
+            updateActiveNavLink();
+        };
+        
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        }
+        
+        // 导航链接激活状态
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // 卡片悬停效果
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
